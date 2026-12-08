@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Lost &amp; Found</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{--bg:#F5F5F7;--card:#fff;--ink:#1F2937;--sub:#4B5563;--line:#E5E7EB;--acc:#B3122B;--fl:#D1D5DB;--stage:#D9DBE0;--hb:#FDECEF;--hf:#B3122B;--fb:#E3F5E8;--ff:#166534;--wb:#FEF3C7;--wf:#92400E;--ph:#E5E7EB;--ok:#166534;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--card:#1B1D21;--ink:#F3F4F6;--sub:#A1A7B3;--line:#2B2E34;--acc:#C8283A;--fl:#3A3E46;--stage:#050506;--hb:#3A1519;--hf:#FF8A94;--fb:#12301B;--ff:#7EE0A0;--wb:#35280A;--wf:#F6C453;--ph:#2B2E34;--ok:#1E7A3C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--card:#1B1D21;--ink:#F3F4F6;--sub:#A1A7B3;--line:#2B2E34;--acc:#C8283A;--fl:#3A3E46;--stage:#050506;--hb:#3A1519;--hf:#FF8A94;--fb:#12301B;--ff:#7EE0A0;--wb:#35280A;--wf:#F6C453;--ph:#2B2E34;--ok:#1E7A3C;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--stage);font-family:'Inter',system-ui,sans-serif;font-size:14px;color:var(--ink);background-color:var(--bg)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.stage{height:100%;display:flex;align-items:center;justify-content:center}
+.device{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden}
+.island{display:none}
+#app{height:100%;display:flex;flex-direction:column}
+.bar{background:var(--acc);color:#fff;padding:16px 20px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.bd{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;line-height:1.2}
+label{display:block;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:6px}
+input[type=text],input[type=password],input[type=date],select,textarea{width:100%;min-height:48px;border:1px solid var(--fl);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+textarea{padding:12px;min-height:96px;resize:none}
+.btn{min-height:48px;border-radius:12px;border:1.5px solid var(--acc);font:inherit;font-weight:700;background:var(--acc);color:#fff;width:100%;cursor:pointer}
+.o{background:transparent;color:var(--acc)}.g{background:var(--ok);border-color:var(--ok)}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:12px 4px;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.img{background:var(--ph);border-radius:12px;height:110px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tg{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.h{background:var(--hb);color:var(--hf)}.f{background:var(--fb);color:var(--ff)}.w{background:var(--wb);color:var(--wf)}
+.sub{color:var(--sub);font-size:12px}
+.nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+.nav button{flex:1;min-height:56px;background:none;border:0;font:inherit;font-size:12px;color:var(--sub);cursor:pointer}
+.nav .on{color:var(--acc);font-weight:700}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 20px 0}
+.tabs button{white-space:nowrap;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--fl);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.tabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kx{background:transparent;border:1px solid #fff;color:#fff;border-radius:10px;min-height:36px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.st{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--acc)}
+.msg{background:var(--wb);color:var(--wf);border-radius:12px;padding:10px 14px;font-weight:600}
+.err{background:var(--hb);color:var(--hf)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:170px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-size:11px;color:var(--sub);height:100%}
+.chart i{display:block;width:100%;max-width:30px;background:var(--acc);border-radius:8px 8px 0 0}
+html,body{height:auto;min-height:100%}
+.stage,.device{display:contents}
+#app{min-height:100vh;height:auto}
+.bar{position:sticky;top:0;z-index:10;gap:16px;flex-wrap:wrap;padding:14px max(20px,calc((100% - 1100px)/2))}
+.brand{font-size:20px;margin-right:auto}
+.top{display:flex;gap:4px;flex-wrap:wrap}
+.top button{background:none;border:0;color:#fff;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer;opacity:.85}
+.top .on{background:rgba(255,255,255,.18);opacity:1}
+.bd{overflow:visible;width:100%;max-width:1100px;margin:0 auto;padding:28px 20px}
+.nr{max-width:720px}
+.form{max-width:440px;margin:48px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;flex:none}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tb{display:grid;grid-template-columns:2fr 1.4fr;gap:10px}
+.bd>.btn{max-width:260px}.form>.btn{max-width:none}
+.tabs{width:100%;max-width:1100px;margin:0 auto}
+@media (min-width:800px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const CATS=['Dompet','KTM','Elektronik','Botol','Lainnya'];
+const S={user:null,screen:'login',tab:'dash',sel:null,q:'',fc:'',ft:'',msg:'',err:false,
+items:[{id:1,nama:'Dompet hitam',desk:'Dompet kulit hitam, ada KTM di dalamnya.',lok:'Perpustakaan Lt.1',tgl:'2026-11-12',tipe:'ditemukan',status:'aktif',kat:'Dompet',pel:'Budi'},
+{id:2,nama:'Botol tumbler',desk:'Botol tumbler abu-abu dengan stiker.',lok:'Gedung A',tgl:'2026-11-13',tipe:'ditemukan',status:'aktif',kat:'Botol',pel:'Sari'},
+{id:3,nama:'Kartu KTM',desk:'KTM atas nama mahasiswa Informatika.',lok:'Kantin',tgl:'2026-11-14',tipe:'hilang',status:'aktif',kat:'KTM',pel:'Andi'}],
+claims:[{id:'K-01',item:1,pengklaim:'Andi',bukti:'Ciri + foto',status:'menunggu'}],nid:4,nc:2};
+const $=s=>document.querySelector(s);
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const admin=()=>S.user&&S.user.role==='admin';
+const tag=(t)=>t==='hilang'?'<span class="tg h">HILANG</span>':t==='ditemukan'?'<span class="tg f">DITEMUKAN</span>':'';
+const cst=s=>s==='menunggu'?'<span class="tg w">Menunggu</span>':s==='disetujui'?'<span class="tg f">Disetujui</span>':'<span class="tg h">Ditolak</span>';
+const fld=(id,l,ph,t='text')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${t}" placeholder="${ph}" autocomplete="off"></div>`;
+const msg=()=>{const m=S.msg?`<div class="msg ${S.err?'err':''}" role="status">${e(S.msg)}</div>`:'';S.msg='';S.err=false;return m};
+const navHTML=()=>'<nav class="top">'+[['beranda','Beranda'],['lapor','Lapor Barang'],['klaimku','Klaim Saya'],['out','Keluar']].map(([k,l])=>`<button data-act="${k==='out'?'logout':'go'}" data-id="${k}" class="${S.screen===k?'on':''}">${l}</button>`).join('')+'</nav>';
+const shell=(title,body,nav,right='')=>`<header class="bar"><span class="brand">Campus Lost &amp; Found</span>${nav?navHTML():''}${right}</header>${admin()?`<div class="tabs">${[['dash','Dashboard'],['brg','Barang'],['klm','Klaim'],['kat','Kategori'],['usr','Pengguna']].map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('')}</div>`:''}<div class="bd ${['lapor','detail','klaimku'].includes(S.screen)&&!admin()?'nr':''}">${title==='Admin'?'':'<h1>'+title+'</h1>'}${body}</div>`;
+function listHTML(){const q=S.q.toLowerCase();const r=S.items.filter(i=>(!q||(i.nama+i.desk).toLowerCase().includes(q))&&(!S.fc||i.kat===S.fc)&&(!S.ft||i.tipe===S.ft));
+return r.length?r.map(i=>`<div class="card"><div class="img">Foto barang</div><div class="row"><b>${e(i.nama)}</b>${tag(i.tipe)}</div><div class="sub">${e(i.lok)} · ${e(i.tgl)}${i.status==='dikembalikan'?' · Sudah dikembalikan':''}</div><button class="btn o" data-act="open" data-id="${i.id}">Detail</button></div>`).join(''):'<div class="sub">Tidak ada barang yang cocok.</div>'}
+const opt=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const V={
+login:()=>`<div class="bar">Campus Lost &amp; Found</div><div class="bd form"><div style="height:8px"></div><h1>Masuk ke Campus Lost &amp; Found</h1>${msg()}${fld('nim','NIM','NIM')}${fld('pw','Kata Sandi','Kata sandi','password')}<div class="row"><label style="margin:0;display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox"> Ingat saya</label><button class="lnk" data-act="lupa">Lupa kata sandi?</button></div><button class="btn" data-act="login">Masuk</button><div class="sub" style="text-align:center">Demo: NIM <b>admin</b> masuk sebagai admin, NIM lain sebagai mahasiswa.</div><div style="text-align:center">Belum punya akun? <button class="lnk" data-act="go" data-id="register">Daftar</button></div><div style="text-align:center"><a class="lnk" href="profil.html" style="text-decoration:none;display:inline-block">Profil Kelompok Sunday</a></div></div>`,
+register:()=>`<div class="bar">Campus Lost &amp; Found</div><div class="bd form"><h1>Buat Akun Baru</h1>${msg()}${fld('rn','Nama Lengkap','Nama Anda')}${fld('nim','NIM','NIM')}${fld('pw','Kata Sandi','Minimal 8 karakter','password')}${fld('pw2','Konfirmasi Kata Sandi','Ulangi kata sandi','password')}<button class="btn" data-act="register">Daftar</button><div style="text-align:center">Sudah punya akun? <button class="lnk" data-act="go" data-id="login">Masuk</button></div></div>`,
+beranda:()=>shell('Beranda',`${msg()}<div class="tb"><input type="text" id="q" placeholder="Cari barang..." value="${e(S.q)}" aria-label="Cari barang"><div class="row"><select id="fc" aria-label="Kategori">${opt(CATS,S.fc,'Semua kategori')}</select><select id="ft" aria-label="Status"><option value="">Semua status</option><option value="hilang" ${S.ft==='hilang'?'selected':''}>Hilang</option><option value="ditemukan" ${S.ft==='ditemukan'?'selected':''}>Ditemukan</option></select></div></div><div id="list" class="gl">${listHTML()}</div><button class="btn" data-act="go" data-id="lapor">+ Lapor Barang</button>`,1),
+lapor:()=>shell('Lapor Barang',`${msg()}<div><label>Jenis laporan</label><div class="row" style="justify-content:flex-start;gap:24px"><label style="margin:0;font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px"><input type="radio" name="tp" value="hilang" checked> Hilang</label><label style="margin:0;font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px"><input type="radio" name="tp" value="ditemukan"> Ditemukan</label></div></div>${fld('nm','Nama barang','mis. Dompet hitam')}<div><label for="kt">Kategori</label><select id="kt">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label for="ds">Deskripsi</label><textarea id="ds" placeholder="Ciri-ciri barang..."></textarea></div>${fld('lk','Lokasi','mis. Perpustakaan lantai 1')}${fld('tg','Tanggal','','date')}<div class="row"><button class="btn o" data-act="go" data-id="beranda">Batal</button><button class="btn" data-act="lapor">Kirim Laporan</button></div>`,1),
+detail:()=>{const i=S.items.find(x=>x.id===S.sel);if(!i){S.screen='beranda';return V.beranda()}const own=S.user.nama===i.pel;const mine=S.claims.find(c=>c.item===i.id&&c.pengklaim===S.user.nama);
+return shell('Detail Barang',`${msg()}<div class="img" style="height:150px">Foto barang</div><div class="row"><h1>${e(i.nama)}</h1>${tag(i.tipe)}</div><div class="sub" style="font-size:14px;line-height:1.7">Kategori: ${e(i.kat)}<br>Lokasi: ${e(i.lok)}<br>Tanggal: ${e(i.tgl)}<br>Pelapor: ${e(i.pel)}<br>${e(i.desk)}</div>${own||admin()?`<button class="btn o" data-act="hapus" data-id="${i.id}">Hapus laporan</button>`:''}${i.tipe==='ditemukan'&&i.status==='aktif'&&!own&&!mine?`<div><label for="bk">Ajukan Klaim</label><textarea id="bk" placeholder="Jelaskan bukti kepemilikan (ciri khusus, isi dompet, dll.)"></textarea></div><button class="btn" data-act="klaim">Kirim Klaim</button>`:''}${mine?`<div class="row"><span class="sub">Status klaim Anda:</span>${cst(mine.status)}</div>`:''}${i.status==='dikembalikan'?'<div class="msg">Barang ini sudah dikembalikan.</div>':''}<button class="btn o" data-act="go" data-id="beranda">Kembali</button>`,1)},
+klaimku:()=>{const c=S.claims.filter(x=>x.pengklaim===S.user.nama);return shell('Klaim Saya',`${msg()}${c.length?c.map(x=>{const i=S.items.find(y=>y.id===x.item);return `<div class="card"><div class="row"><b>${x.id} · ${e(i?i.nama:'(barang dihapus)')}</b>${cst(x.status)}</div><div class="sub">Bukti: ${e(x.bukti)}</div>${x.status==='menunggu'?`<button class="btn o" data-act="batal" data-id="${x.id}">Batalkan klaim</button>`:''}</div>`}).join(''):'<div class="sub">Belum ada klaim. Buka detail barang yang ditemukan lalu ajukan klaim.</div>'}`,1)},
+dash:()=>{const n=t=>S.items.filter(i=>i.tipe===t&&i.status==='aktif').length;const mx=Math.max(1,...CATS.map(c=>S.items.filter(i=>i.kat===c).length));
+const st=(a,b)=>`<div class="card" style="gap:4px"><div class="st">${a}</div><div class="sub">${b}</div></div>`;
+return shell('Admin',`${msg()}<div class="grid">${st(n('hilang'),'Barang Hilang')}${st(n('ditemukan'),'Barang Ditemukan')}${st(S.items.filter(i=>i.status==='dikembalikan').length,'Sudah Dikembalikan')}${st(S.claims.filter(c=>c.status==='menunggu').length,'Klaim Menunggu')}</div><div class="card"><b>Barang per kategori</b><div class="chart">${CATS.map(c=>{const k=S.items.filter(i=>i.kat===c).length;return `<div><span>${k}</span><i style="height:${k/mx*120}px"></i>${c.slice(0,6)}</div>`}).join('')}</div></div>`,0,'<button class="kx" data-act="logout">Keluar</button>')},
+brg:()=>shell('Admin',`<b>Kelola Barang</b>${S.items.map(i=>`<div class="card"><div class="row"><b>${e(i.nama)}</b>${tag(i.tipe)}</div><div class="sub">${e(i.kat)} · ${e(i.pel)}</div><button class="btn o" data-act="hapus" data-id="${i.id}">Hapus</button></div>`).join('')||'<div class="sub">Belum ada barang.</div>'}`,0,'<button class="kx" data-act="logout">Keluar</button>'),
+klm:()=>shell('Admin',`${msg()}<b>Verifikasi Klaim</b>${S.claims.map(c=>{const i=S.items.find(y=>y.id===c.item);return `<div class="card"><div class="row"><b>${c.id} · ${e(i?i.nama:'(dihapus)')}</b>${cst(c.status)}</div><div class="sub">Pengklaim: ${e(c.pengklaim)} · Bukti: ${e(c.bukti)}</div>${c.status==='menunggu'?`<div class="row"><button class="btn g" data-act="setuju" data-id="${c.id}">Setujui</button><button class="btn o" data-act="tolak" data-id="${c.id}">Tolak</button></div>`:''}</div>`}).join('')||'<div class="sub">Belum ada klaim.</div>'}<div class="sub">Disetujui: status barang menjadi “Sudah dikembalikan”. Ditolak: barang tetap aktif.</div>`,0,'<button class="kx" data-act="logout">Keluar</button>'),
+kat:()=>shell('Admin',`<b>Kelola Kategori</b>${CATS.map(c=>`<div class="card"><b>${c}</b><div class="sub">${S.items.filter(i=>i.kat===c).length} barang</div></div>`).join('')}<div class="sub">Tambah, ubah, dan hapus kategori belum tersedia di prototipe ini.</div>`,0,'<button class="kx" data-act="logout">Keluar</button>'),
+usr:()=>shell('Admin',`<b>Kelola Pengguna</b><div class="sub">Halaman ini belum tersedia di prototipe ini.</div>`,0,'<button class="kx" data-act="logout">Keluar</button>')};
+function R(){const v=admin()&&['dash','brg','klm','kat','usr'].includes(S.tab)&&!['login','register'].includes(S.screen)?V[S.tab]:V[S.screen];$('#app').innerHTML=v();}
+const val=id=>($('#'+id)||{value:''}).value.trim();
+const say=(m,er)=>{S.msg=m;S.err=!!er};
+const A={
+go:id=>{S.screen=id},
+tab:id=>{S.tab=id},
+lupa:()=>{say('Fitur lupa kata sandi belum tersedia.',1)},
+login:()=>{const n=val('nim');if(!n||!val('pw'))return say('NIM dan kata sandi wajib diisi.',1);S.user=n.toLowerCase()==='admin'?{nama:'Admin',role:'admin'}:{nama:'Mahasiswa '+n,role:'mhs'};S.screen=admin()?'dash':'beranda';S.tab='dash'},
+register:()=>{const p=val('pw');if(!val('rn')||!val('nim'))return say('Nama dan NIM wajib diisi.',1);if(p.length<8)return say('Kata sandi minimal 8 karakter.',1);if(p!==val('pw2'))return say('Konfirmasi kata sandi tidak sama.',1);S.screen='login';say('Akun dibuat. Silakan masuk.')},
+logout:()=>{S.user=null;S.screen='login'},
+open:id=>{S.sel=+id;S.screen='detail'},
+lapor:()=>{const n=val('nm');if(!n||!val('lk'))return say('Nama barang dan lokasi wajib diisi.',1);const tp=document.querySelector('input[name=tp]:checked').value;S.items.unshift({id:S.nid++,nama:n,desk:val('ds')||'-',lok:val('lk'),tgl:val('tg')||'-',tipe:tp,status:'aktif',kat:val('kt'),pel:S.user.nama});S.screen='beranda';say('Laporan terkirim.')},
+hapus:id=>{S.items=S.items.filter(i=>i.id!==+id);S.screen=admin()?'dash':'beranda';say('Laporan dihapus.')},
+klaim:()=>{const b=val('bk');if(!b)return say('Bukti kepemilikan wajib diisi.',1);S.claims.push({id:'K-0'+S.nc++,item:S.sel,pengklaim:S.user.nama,bukti:b,status:'menunggu'});say('Klaim terkirim, menunggu verifikasi admin.')},
+batal:id=>{S.claims=S.claims.filter(c=>c.id!==id);say('Klaim dibatalkan.')},
+setuju:id=>{const c=S.claims.find(x=>x.id===id);c.status='disetujui';const i=S.items.find(x=>x.id===c.item);if(i)i.status='dikembalikan';say('Klaim disetujui.')},
+tolak:id=>{S.claims.find(x=>x.id===id).status='ditolak';say('Klaim ditolak.')}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;A[b.dataset.act](b.dataset.id);R()});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.q=ev.target.value;$('#list').innerHTML=listHTML()}});
+document.addEventListener('change',ev=>{if(ev.target.id==='fc'||ev.target.id==='ft'){S[ev.target.id]=ev.target.value;$('#list').innerHTML=listHTML()}});
+R();
+</script>
+</body>
+</html>
