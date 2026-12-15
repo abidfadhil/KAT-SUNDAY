@@ -1,0 +1,15 @@
+# Dependencies (Twelve-Factor II)
+node_modules/
+
+# Environment Configuration (Twelve-Factor III)
+.env
+.env.local
+.env.*.local
+
+# Build & Runtime Artifacts
+frontend/dist/
+backend/data/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
